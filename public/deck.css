@@ -1,0 +1,57 @@
+#skills{min-height:100svh;position:relative;overflow:hidden;isolation:isolate;background:#060305;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5vw;padding:calc(var(--head) + 2vw) 0 2vw;--board:min(91vw,calc((100svh - var(--head) - 14vw)*2.326),1740px)}
+
+
+.deckHead,.deckHint{display:flex;align-items:center;position:relative;z-index:1}
+.deckHead{width:min(88%,1660px);justify-content:space-between}
+#deckTitle{font-size:clamp(38px,4.5vw,85px);line-height:1.05;margin:0;letter-spacing:-.055em}
+#deckTitle span,#skillInfo small,.keyGroup h3 span{color:#ff2243}
+.deckHead small{font:clamp(12px,1.25vw,21px) monospace;letter-spacing:.04em}
+.deckStage{width:calc(max(69vw,var(--board)) * .94);max-width:1636px;perspective:1700px;aspect-ratio:1512/650}
+.keyboard{height:100%;position:relative;transform-style:preserve-3d;transition:transform .32s ease-out}
+.keyboard:before{content:"";position:absolute;inset:-2% -5.29%;background:var(--deck-image,none) center 72.45%/100% auto no-repeat;clip-path:polygon(15% 4%,85% 4%,87.25% 7.5%,88.4% 18%,89.2% 22%,91.4% 48%,91.5% 53%,94.15% 85.5%,93.5% 93.5%,91.5% 96.8%,8.5% 96.8%,6.5% 93.5%,5.85% 85.5%,8.5% 53%,8.6% 48%,10.8% 22%,11.6% 18%,12.75% 7.5%)}
+.keyboard:after{content:"";position:absolute;top:98%;left:5%;right:5%;height:11%;background:repeating-linear-gradient(100deg,#fe001922,transparent 4%,#f004 9%);filter:blur(14px);pointer-events:none}
+.keyGroup{display:contents}
+.keyGroup h3,.cap strong,.cap i{display:none}
+.deckKey{position:absolute;isolation:isolate;cursor:pointer;outline-offset:3px;transform:translateZ(1px);border-radius:12%;touch-action:manipulation}
+.cap,.deckKey:before{position:absolute;inset:0;clip-path:polygon(12% 1%,89% 1%,96% 10%,100% 93%,96% 99%,4% 99%,0 92%,5% 11%)}
+.cap{background:var(--deck-image,none) var(--pos)/var(--bg) no-repeat;transition:transform .18s,filter .22s}
+.deckKey:before{content:"";background:linear-gradient(#080507 35%,#e60021);opacity:0;transition:opacity .2s}
+.deckKey:is(:hover,:focus-visible,:active):before{opacity:1}
+.deckKey:is(:hover,:focus-visible){filter:drop-shadow(0 0 8px #ff002e)}
+.deckKey:is(:hover,:focus-visible) .cap{transform:translateY(-5%);filter:brightness(1.4) drop-shadow(0 0 6px red)}
+.deckKey:active .cap{transform:translateY(5%) scale(.98);transition:transform .06s}
+.deckHint{gap:12px;font-size:clamp(14px,1.34vw,22px)}
+.deckHint i{width:.8em;height:1.3em;border:2px solid;border-radius:1em;display:flex;justify-content:center}
+.deckHint i:before{content:"";background:white;width:2px;height:42%;animation:wheelDeck 1.7s infinite}
+@keyframes wheelDeck{to{transform:translateY(85%);opacity:0}}
+#skillInfo{width:min(92vw,580px);padding:0}
+#skillInfo article{padding:32px}
+#skillInfo form{height:0;top:10px;margin-right:10px}
+#skillInfo small{display:block;margin:0 38px 16px 0;font:14px monospace}
+#skillInfo h3{font-size:34px}
+#skillInfo article button{display:flex;align-items:center;width:100%;gap:14px;font:inherit;text-align:left;padding:12px 0;border-top:1px solid #fff2}
+#skillInfo article button:hover{color:#ff4264}
+#skillInfo article span{flex:1}
+#skillInfo img{width:22%;border-radius:5px}
+#skillInfo[open]{animation:enter .3s both}
+@media(max-width:760px){
+ #skills{gap:24px;padding:calc(var(--head) + 32px) 0 40px}
+ .deckHead{flex-direction:column;align-items:start;gap:10px}
+ .deckStage{width:92%;aspect-ratio:auto}
+ .keyboard{height:auto;padding:15px 12px 20px;border-radius:18px;background:linear-gradient(135deg,#282529,#0d0b0c 55%,#211b1e);border:2px solid #68585e;box-shadow:0 6px #180407,0 8px #e00125,0 10px 35px #ff00174a}
+ .keyboard:before,.keyboard:after{display:none}
+ .keyGroup{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+ .keyGroup:first-child{grid-template-columns:1fr}
+ .keyGroup:nth-child(4){grid-template-columns:repeat(2,1fr)}
+ .keyGroup h3{display:block;grid-column:1/-1;font-size:15px;margin:17px 0 2px}
+ .keyGroup:first-child h3{margin-top:0}
+ .deckKey{position:relative;inset:auto!important;width:100%!important;height:clamp(72px,18vw,100px)!important;border-radius:10px;background:linear-gradient(#181519,#050304 87%,#9a0017);box-shadow:0 3px 6px #ff001666,0 0 0 2px #070508}
+ .cap{clip-path:none;inset:1px 3px 8px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;background:linear-gradient(145deg,#343033,#110f11);border-radius:8px;border:1px solid #ffffff45}
+ .keyGroup:first-child .cap{background:linear-gradient(125deg,#71020c,#f10325,#7d0011);flex-direction:row;gap:12px}
+ .cap strong{display:block;font:700 clamp(10px,2.8vw,15px) Inter;line-height:1.15}
+ .cap i{display:block;height:28px;aspect-ratio:var(--iw);background:var(--deck-image,none) var(--icon)/var(--is);mix-blend-mode:lighten}
+ #skillInfo article{padding:22px}
+}
+@media(prefers-reduced-motion:reduce){#skills *{animation:none!important;transition:none!important}}
+#skillInfo article button{height:auto;border-radius:0;background:none}#skillInfo form{z-index:1}
+.cap,#skillInfo article span{color:white}

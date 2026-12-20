@@ -1,0 +1,63 @@
+#projects{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;min-height:100svh;padding:calc(var(--head) + 1.2em) 0 1.1em;gap:1em;background:#050305;--slide:min(45vw,calc((100svh - var(--head) - 17em)*1.6),980px);--size:calc(max(34vw,var(--slide)) * .96)}
+
+
+
+.galTop{width:88%;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.galTop h2{font-size:clamp(32px,3.46vw,71px);letter-spacing:-.055em;text-shadow:0 2px 9px #000}
+.finder{position:relative;display:flex;align-items:center;font-size:clamp(16px,1.36vw,23px);width:16.5em;padding:0 .6em 0 1em;height:2.55em;border:1px solid #fff9;border-radius:4em;background:#060407df;gap:.6em}
+.finder:focus-within{border-color:#ff5a6b}
+#find{min-width:0;color:white;font:inherit;background:none;border:0;outline:none;flex:1}
+#find::placeholder{color:#eee}
+#drop{font:1.35em Arial;padding:0 .25em .28em}
+#matches{position:absolute;right:0;top:calc(100% + 10px);width:min(92vw,390px);max-height:48svh;overflow:auto;background:#100e12fa;border:1px solid #fff4;box-shadow:0 18px 54px #000c;border-radius:14px;padding:8px;color:#fff;font-size:15px;scrollbar-color:#a82135 #151214}
+#matches button{display:flex;padding:13px 10px;gap:14px;width:100%;text-align:left;border-radius:8px;font:inherit}
+#matches button:is(:hover,:focus-visible,[aria-current]){background:#ff123624}
+#matches span{font-family:monospace;color:#ff536b}
+.flow{position:relative;width:100%;height:calc(var(--size) * .625);touch-action:pan-y;user-select:none;cursor:grab}
+.slide{position:absolute;left:50%;top:0;width:var(--size);aspect-ratio:1.6;translate:-50% 0;transform:translateX(calc(var(--pos) * (22.85vw + var(--size) * .28))) perspective(calc(var(--size) * 2.15)) rotateY(calc(var(--pos) * -44deg)) scale(.76);padding:clamp(3px,.32vw,6px);border:1px solid #ffccd0;background:linear-gradient(125deg,white,#dc031c 10%,#ffaba6 24%,#ff0026 36%,#330009 55%,#ff1d36 85%,white);box-shadow:0 0 4px 2px #ff132f,0 0 28px #fb001b91,inset 0 0 3px white;border-radius:1.6% / 2.5%;transition:transform .62s cubic-bezier(.22,.7,.18,1),opacity .38s,filter .4s;filter:brightness(.89);z-index:1}
+.slide img{display:block;width:100%;height:100%;border-radius:1% / 1.6%;pointer-events:none}
+.slide:after{content:'';position:absolute;inset:100% 0 auto;height:23%;background:var(--shot) center bottom/100% 435% no-repeat;border:3px solid #ff2144;transform:scaleY(-1);mask-image:linear-gradient(transparent,#0004);filter:blur(2px);pointer-events:none}
+.slide.center{transform:perspective(1000px) rotateY(var(--yaw,0deg)) rotateX(var(--pitch,0deg));filter:none;z-index:2;box-shadow:0 0 3px 2px #fff,0 0 9px 4px #ff0028,0 0 36px #d7002299}
+.slide.center:hover{scale:1.014;transition-duration:.25s}
+.slide:not(.center):hover{filter:brightness(1.08)}
+.slide.far{visibility:hidden;transition:opacity .32s,transform .55s,visibility 0s .36s;opacity:0;pointer-events:none;z-index:0}
+.selection{display:grid;grid-template-columns:auto 1fr auto;width:max(49vw,520px);align-items:center;text-align:center;position:relative;z-index:3;text-shadow:0 3px 9px #000,0 0 22px #000;margin-top:.55em}
+.selection h3{margin:.1em 0 0;font-size:clamp(21px,2.3vw,48px);letter-spacing:-.037em}
+#ordinal{font:700 clamp(15px,1.25vw,23px) monospace;color:#ff3346;letter-spacing:.06em}
+.step{width:1.9em;aspect-ratio:1;border:1px solid white;border-radius:100%;font:clamp(22px,1.55vw,34px) Inter;background:#050508ac}
+.step:hover,.step:focus-visible{background:#bf001f;scale:1.08}
+#view{font-size:clamp(15px,1.15vw,22px);height:2.6em}
+.track{display:flex;width:min(73%,1330px);position:relative}
+.track:before{content:'';position:absolute;bottom:10px;left:5%;right:5%;height:1px;background:linear-gradient(90deg,red var(--fill),#fff8 var(--fill))}
+.track button{position:relative;flex:1;padding:4px 0 24px;font:clamp(13px,1.1vw,20px) monospace}
+.track button:after{content:'';position:absolute;bottom:5px;left:50%;translate:-50%;width:9px;height:9px;border-radius:50%;border:1px solid white;background:#10090b}
+.track button:is(:hover,[aria-current]){text-shadow:0 0 8px red;color:#ff4159}
+.track button:is(:hover,[aria-current]):after{background:#fff;box-shadow:0 0 4px 3px red,0 0 14px 5px #ff001d}
+.caseStudy{width:min(94vw,900px);padding:0;max-height:90svh;background:#0e0c0f}
+.caseStudy[open]{animation:enter .35s both}
+.caseStudy form{height:0;z-index:1;margin:12px 14px 0 0}
+.caseStudy img{width:100%;display:block}
+.caseStudy article{padding:clamp(18px,3vw,36px)}
+.caseStudy h4{margin:0 0 12px}
+.caseStudy h3{font-size:clamp(22px,2.2vw,32px);line-height:1.17}
+.caseStudy .actions{font-size:14px;flex-wrap:wrap}
+.caseStudy .actions span{color:#ff8490}
+.caseStudy dt{font-size:13px}
+.caseStudy dd{line-height:1.45}
+.caseStudy form button{box-shadow:0 0 12px #0006}
+@media(max-width:820px),(max-aspect-ratio:9/10){
+#projects{--size:74vw;gap:20px;justify-content:center;padding-bottom:3em}
+.galTop{flex-direction:column;align-items:start;gap:16px;width:90%;margin-bottom:3vw}
+.galTop h2{font-size:clamp(32px,8vw,54px)}
+.finder{width:100%;height:44px}#matches{width:100%;max-height:36svh}
+.slide{transform:translateX(calc(var(--pos) * 54vw)) perspective(100vw) rotateY(calc(var(--pos) * -49deg)) scale(.8)}
+.selection{width:92%}.selection h3{font-size:clamp(17px,4.5vw,27px);padding:0 4px}.step{width:38px}
+.track{width:95%}.track button{font-size:13px;min-height:44px}
+
+.caseStudy .actions{font-size:12px}.caseStudy .btn{padding:0 1em}
+}
+@media(max-height:600px) and (min-width:821px){#projects{--size:36vw;font-size:11px}}
+#projects,#skills{background:radial-gradient(ellipse at 87% 32%,#4d0715,transparent 42%),radial-gradient(ellipse at 16% 72%,#28070e,transparent 40%),#080709}
+.cosmos,.deckSky{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:clamp(34px,2.7vw,54px) clamp(34px,2.7vw,54px);mask-image:linear-gradient(#000 20%,#000a 65%,transparent)}
+#skills{background:radial-gradient(ellipse at 76% 35%,#440612,transparent 45%),radial-gradient(ellipse at 25% 72%,#27060d,transparent 39%),#080709}
+#skills .keyboard:after{background:radial-gradient(ellipse,#e7002244,transparent 66%);filter:none}

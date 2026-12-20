@@ -1,0 +1,39 @@
+html{scroll-behavior:smooth;--head:max(72px,5.85em)}
+.hero{display:flex;flex-direction:column;min-height:100svh;position:relative;padding-top:var(--head);background:radial-gradient(ellipse at 77% 47%,#320a11,transparent 40%),#080709}
+.hero:before,.hero canvas{z-index:0}main,footer{position:relative}
+header{position:fixed;inset:0 0 auto;background:#080709ed;backdrop-filter:blur(15px);z-index:10}
+#about{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),radial-gradient(ellipse at 24% 47%,#440611,transparent 38%),radial-gradient(ellipse at 84% 62%,#20080d,transparent 32%),#080709;background-size:3.4em 3.4em,3.4em 3.4em,auto,auto,auto}
+.ribbon{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:#ff0326;stroke-width:1;filter:drop-shadow(0 0 6px red)}
+.ribbon path:last-child{stroke:#ff8d97;stroke-width:3;stroke-dasharray:110 590;animation:run 7s infinite linear}
+@keyframes run{to{stroke-dashoffset:-1400}}
+.aboutgrid{display:grid;grid-template-columns:49% 49%;justify-content:space-between;min-height:100svh;padding-top:var(--head)}
+.bio{align-self:center;padding:3.6em 0 7em;transition:opacity .65s,translate .65s}
+#about:not(.seen) .bio{opacity:0;translate:0 30px}
+.bio h2{font-size:5.9em;margin:.1em 0}.bio h3,dialog h3{font-size:2.8em;letter-spacing:-.05em;margin:0}
+.bio p{font-size:max(16px,1.18em);line-height:1.52;margin:.8em 0;color:#d1cdd0}.bio .tag{font-size:max(17px,1.35em);color:white;line-height:1.35}
+.more{font:700 max(15px,1.04em) Inter;color:white}.more span{font-size:1.3em;vertical-align:middle}.more:hover{color:#ff2848}
+.tools{display:flex;margin:2em 0;align-items:center;justify-content:space-between}
+.tools div{display:flex;align-items:center;gap:.5em;font-size:max(14px,1.17em);transition:.25s}
+.tools div:hover{color:#ff304b;transform:translateY(-4px)}.tools svg{width:1.75em;height:1.75em}.tools i{height:1.7em;border-left:1px solid #fff6}
+.holder{position:relative;container-type:inline-size;perspective:90em;min-height:min(44vw,82vh)}
+.pendulum{position:absolute;top:0;left:50%;width:min(51cqw,39vh);aspect-ratio:1/1.83;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.badge{position:absolute;inset:21% 0 0;width:100%;border-radius:9%/6%;padding:2%;touch-action:none;user-select:none;cursor:grab;transform-style:preserve-3d;transition:none;background:linear-gradient(118deg,#fff,#352328 9%,#ff2441 16%,#20191d 27%,#797479 54%,#22060c 72%,#ff1635 90%,white);box-shadow:-.5cqw .4cqw .1cqw #4e0010,-1cqw .7cqw .1cqw red,-1.2cqw 1cqw 2cqw #ff003055,0 0 1px 1px #ffabab,0 2cqw 5cqw #0009}
+.badge:active{cursor:grabbing}.face{position:relative;height:100%;border-radius:8%/5%;overflow:hidden;background:linear-gradient(155deg,#43383d,#0a0507 24%,#2d0006 78%,#060507);box-shadow:inset 0 0 1cqw #ffbbba88,inset 0 0 1px 1px #fff9}
+.face img{position:absolute;left:0;top:9%;width:100%;mask-image:linear-gradient(transparent,black 9%,black 72%,transparent);pointer-events:none}
+.face:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#fff2,transparent 28%,transparent 65%,#fff1);box-shadow:inset 0 0 2cqw #ff24344d;border-radius:inherit}
+.face svg{position:absolute;top:7%;left:7%;width:15%;height:auto;color:var(--red);stroke:none}
+.badgeName{position:absolute;bottom:18%;width:100%;font:700 min(7.4cqw,5.65vh) Inter;letter-spacing:-.06em;text-shadow:0 2px 8px #000}.badgeName small{display:block;font:400 .21em Inter;text-transform:uppercase;letter-spacing:.24em;margin-top:.8em}
+.barcode{position:absolute;bottom:7%;left:31%;width:38%;height:6%;background:repeating-linear-gradient(90deg,#fff 0 1px,transparent 1px 3px,#fff 3px 6px,transparent 6px 8px,#fff 8px 9px,transparent 9px 10px,#fff 10px 12px,transparent 12px 16px)}
+.slot{position:absolute;top:4%;left:39%;width:22%;height:4%;background:#060608;border-radius:3em;box-shadow:0 1px 2px white,inset 0 2px 3px black}
+.lanyard,.clasp{position:absolute;left:42%;width:16%;height:16%;background:repeating-linear-gradient(45deg,#111 0 2px,#333 2px 3px),black;border-inline:2px solid #a2001e;border-radius:0 0 25% 25%}
+.clasp{top:13%;height:13%;background:linear-gradient(100deg,#eee,#181517 15%,#464043 42%,#080708 72%,#ff5e6d);border:1px solid #ddd7;border-radius:24%;transform:translateZ(2px);pointer-events:none}
+.clasp:before{content:"";position:absolute;inset:-21% -37% 50%;border:.65cqw solid #211c20;border-radius:32%;box-shadow:0 0 2px white,inset 0 0 2px white}
+.shadow,.hint{position:absolute;top:min(96cqw,73vh);width:100%;text-align:center}.shadow{height:4%;background:radial-gradient(ellipse,#ff003899,transparent 65%);filter:blur(5px)}.hint{margin-top:2em;text-transform:uppercase;letter-spacing:.14em;font:13px monospace;color:#ddd}
+dialog{color:white;background:#100e11;border:1px solid #73333f;border-radius:18px;width:min(740px,92vw);padding:clamp(20px,4vw,46px);max-height:84svh;font-size:16px;overscroll-behavior:contain}
+dialog::backdrop{background:#000b;backdrop-filter:blur(7px)}body:has(dialog[open]){overflow:hidden}dialog form{position:sticky;top:0;float:right}dialog button{font-size:26px;background:#292328;border-radius:50%;width:40px;height:40px}dialog h3{font-size:32px}dl{display:grid;grid-template-columns:34% auto;gap:12px;border-block:1px solid #fff2;padding:22px 0}dt,h4{color:#ff5369;text-transform:uppercase;font-weight:bold;font-size:14px}dd{margin:0}dialog p,li{font-size:16px;line-height:1.6}li::marker{color:var(--red)}
+@media(max-width:820px),(max-aspect-ratio:9/10){
+html{--head:68px}.aboutgrid{display:flex;flex-direction:column}.holder{height:calc(min(124vw,88vh) + 55px);min-height:0}.pendulum{width:min(68cqw,46vh)}.badgeName{font-size:min(10cqw,6.8vh)}.shadow,.hint{top:min(128cqw,86vh)}.bio{width:100%;padding:2em 0 6em;font-size:min(2.18vw,15px)}.bio h3{font-size:max(24px,3em)}.tools div{flex-direction:column;font-size:max(13px,1.55em)}.tools{margin:3em 0}.ribbon{height:55%}dl{display:block}dd{margin:4px 0 14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(min-width:821px) and (min-aspect-ratio:9/10){.holder{min-height:calc(min(42vw,74vh) + 68px)}}
+
+.face img{height:auto}
