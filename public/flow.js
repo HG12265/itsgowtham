@@ -45,12 +45,19 @@ function show(i){
  $('#selected').textContent=names[current]
  if(!stopped)$('.selection div').animate([{opacity:.2,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:380})
 }
-function openDetail(){
- const [title,role,summary,text,url,git,stack,shot]=records[current]
- $('.story').innerHTML='<img src="'+shot+'" alt="'+names[current]+' screenshot"><article><h4>'+role+'</h4><h3 id="caseTitle">'+title+'</h3><p>'+summary+'</p><div class="actions">'+(url?'<a class="btn primary" href="'+url+'" target="_blank" rel="noopener">Live site ↗</a>':'<span>Campus network only</span>')+'<a class="btn" href="'+git+'" target="_blank" rel="noopener">GitHub ↗</a></div><h4 style="margin-top:28px">Tech stack</h4><dl>'+Object.entries(stack).map(([k,v])=>'<dt>'+k+'</dt><dd>'+v+'</dd>').join('')+'</dl><p>'+text+'</p></article>'
- detail.showModal();detail.querySelector(".story").scrollTop=0
+let caseUI,opening=false
+async function openDetail(){
+ if(opening||detail.open)return
+ opening=true
+ try{
+  caseUI??=(await import('./case-study.js')).createCaseStudy({detail,records,names,onSelect:show})
+  await caseUI.open(current)
+ }catch(error){
+  console.error('Case study could not open',error)
+  const out=$('output');out.textContent='Unable to open project. Please try again.';out.classList.add('show')
+  setTimeout(()=>out.classList.remove('show'),3000)
+ }finally{opening=false}
 }
-detail.onclick=e=>{const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}
 $('#view').onclick=openDetail
 root.querySelectorAll('.step').forEach((b,j)=>b.onclick=()=>show(current+(j?1:-1)))
 const toggleButton=$('#drop')
