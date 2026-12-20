@@ -5,7 +5,7 @@ let timeout
 document.addEventListener('click',e=>{
  if(!e.target.closest('.menu')) toggle(false)
  let a=e.target.closest('a')
- if(!a||!a.hash||a.hash==="#home"||a.hash==="#about"||a.hash==="#projects"||a.hash==="#skills"||a.hash==="#journey"||a.hash==="#contact")return
+ if(!a||!a.hash||a.hash==="#home"||a.hash==="#about"||a.hash==="#projects"||a.hash==="#skills"||a.hash==="#achievements"||a.hash==="#journey"||a.hash==="#contact")return
  e.preventDefault()
  let out=$('output')
  out.textContent=({'#resume':'Resume','#contact':'Contact details','#github':'GitHub profile','#linkedin':'LinkedIn profile','#email':'Email','#projects':'Projects','#about':'About','#skills':'Skills'})[a.hash]+' coming soon'

@@ -1,0 +1,74 @@
+#achievements{isolation:isolate;position:relative;min-height:100svh;display:grid;align-items:center;padding:clamp(76px,7vw,126px) 0 clamp(44px,5vw,85px);background:radial-gradient(ellipse at 50% 62%,#430c1570,transparent 66%),#090809;overflow:clip;font-size:clamp(14px,1.1vw,19px)}
+#achievements:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000b,transparent 80%)}
+.trophy-wrap{width:88%;max-width:1650px;margin:auto;min-width:0}
+.trophy-head{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.trophy-head .intro{font-size:max(12px,.82em);color:#ff536b}
+#achievementsTitle{font-size:clamp(35px,4vw,74px);letter-spacing:-.05em;line-height:1.06;margin:12px 0 6px}
+.trophy-head p{margin:0;color:#d0cbd0;font-size:clamp(15px,1.25vw,23px);line-height:1.5}
+.trophy-total{color:#d7d2d7;font:700 12px 'Courier New',monospace;letter-spacing:.14em;white-space:nowrap;margin-bottom:8px}
+.trophy-filter{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:23px 0 12px}
+.trophy-filter button{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 8px;border:1px solid #56464e;border-radius:8px;min-width:0;min-height:46px;background:linear-gradient(150deg,#211a1f,#100d10);color:#f6f4f6;text-align:left;font:700 clamp(12px,1vw,16px) Inter,Arial,sans-serif;line-height:1.3;transition:background .2s,border-color .2s,transform .2s}
+.trophy-filter strong{color:#ff657b;font:700 clamp(17px,1.6vw,28px) 'Courier New',monospace}
+.trophy-filter button[aria-pressed=true]{border-color:#ff5068;background:linear-gradient(140deg,#40131d,#201014);box-shadow:inset 0 1px 0 #ff7e9326}
+.trophy-filter button:hover{border-color:#ff6e82;transform:translateY(-2px)}
+.trophy-viewport{position:relative;overflow:hidden;margin:0 -1.6%;border-radius:12px}
+.trophy-scene{position:relative;width:100%;aspect-ratio:1500/516;isolation:isolate;background:radial-gradient(ellipse at 50% 60%,#2f1a20,#090809 70%);perspective:1000px}
+.trophy-art{position:absolute;inset:0;background-size:100% 100%;background-position:center;background-repeat:no-repeat;pointer-events:none}
+#achievements.art-loaded .trophy-art{background-image:url('credential-trophy-room.webp')}
+.credential-frame{position:absolute;left:39.1%;top:25.3%;width:22.05%;height:41%;padding:3px;display:grid;place-items:center;overflow:hidden;border:1px solid #bba9a4;background:#161113;box-shadow:0 0 0 2px #120d0e,0 0 13px #0009;color:#fff;transform-style:preserve-3d;transition:transform .3s ease,box-shadow .3s}
+.credential-frame img{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;pointer-events:none}
+.credential-frame:hover{transform:translateZ(18px) scale(1.035);box-shadow:0 0 0 2px #ff6379,0 0 19px #ec00376b}
+.credential-shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#fff2 48%,transparent 67%);transform:translateX(-110%)}
+.trophy-glow{position:absolute;left:30%;right:30%;bottom:8%;height:1%;background:#ff153e;opacity:.45;filter:blur(7px);pointer-events:none}
+#achievements.inView .trophy-glow{animation:trophy-pulse 3.2s ease-in-out infinite}
+#achievements.inView .credential-frame:hover .credential-shine{animation:trophy-shine .65s ease-out 1}
+@keyframes trophy-pulse{50%{opacity:.9;transform:scaleX(1.07)}}
+@keyframes trophy-shine{to{transform:translateX(110%)}}
+.trophy-detail{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.82fr);align-items:center;gap:clamp(15px,2vw,34px);padding:clamp(17px,1.9vw,32px);border:1px solid #77404b;border-radius:15px;background:linear-gradient(115deg,#20171c,#100d11);box-shadow:inset 0 1px 0 #ffffff0b}
+.credential-text{border-left:2px solid #ff4964;padding-left:clamp(12px,1.25vw,22px)}
+.credential-text>strong,.credential-dialog-award{color:#ff7185;text-transform:uppercase;font:700 12px 'Courier New',monospace;letter-spacing:.09em}
+.credential-text h3{font-size:clamp(20px,1.8vw,34px);margin:7px 0;line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+.credential-text p{margin:0;color:#d4cfd4;font-size:clamp(13px,.98vw,17px);line-height:1.5}
+.trophy-actions{display:grid;gap:9px;min-width:0}
+.credential-picker{display:grid;gap:5px;color:#d9d4d9;font-size:12px;font-weight:700}
+.credential-picker select{background:#171318;color:#fafafa;border:1px solid #78616c;border-radius:7px;min-width:0;width:100%;min-height:44px;padding:0 10px;font:400 14px Inter,Arial,sans-serif}
+.trophy-controls{display:flex;align-items:center;gap:8px}
+.trophy-controls>button:not(.btn){display:grid;place-items:center;min-width:44px;height:44px;color:#fff;font-size:23px;border:1px solid #73666e;background:#191419;border-radius:8px}
+#credentialCount{font:700 13px 'Courier New',monospace;color:#ff798b;white-space:nowrap}
+.trophy-controls .btn{height:44px;min-height:44px;flex:1;justify-content:center;padding:0 9px;white-space:nowrap;font-size:clamp(12px,1vw,16px);background:linear-gradient(#c80029,#9e0020);color:#fff;border-color:#ef4c66}
+#credentialDialog{font-size:16px;width:min(910px,94vw);max-height:90dvh;padding:0;background:#151114;border:1px solid #9c5463;border-radius:16px;color:#fafafa;overflow:hidden}
+#credentialDialog[open]{display:flex;flex-direction:column}
+#credentialDialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+#credentialDialog .credential-dialog-bar{position:static;display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none;padding:7px 14px 7px 20px;margin:0;background:#1b1519;border-bottom:1px solid #ffffff1e;float:none}
+.credential-dialog-bar strong{color:#ff7185;font:700 12px 'Courier New',monospace;letter-spacing:.1em;text-transform:uppercase}
+.credential-dialog-bar button{font-size:25px;color:#fff;background:#2b2229;border:1px solid #66545f;border-radius:50%}
+.credential-dialog-body{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;min-height:0}
+.credential-dialog-body>img{display:block;width:100%;height:auto;max-height:58dvh;object-fit:contain;background:#0d0a0d}
+.credential-dialog-body article{padding:clamp(18px,3vw,30px)}
+.credential-dialog-body h3{font-size:clamp(22px,3vw,35px);line-height:1.2;margin:10px 0}
+.credential-dialog-body p{font-size:15px;line-height:1.5;color:#ded9de}
+#credentialOriginal{display:inline-flex;min-height:44px;font-size:14px;padding:0 18px;line-height:1.2}
+#achievements :focus-visible,#credentialDialog :focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(min-width:821px) and (min-aspect-ratio:9/10){header nav{gap:clamp(9px,1.05vw,22px)}header nav a{font-size:clamp(12px,.86vw,16px);gap:.35em}}
+@media(max-width:1100px){.trophy-detail{grid-template-columns:1fr}.trophy-actions{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}.trophy-head{align-items:start}}
+@media(max-width:820px),(max-aspect-ratio:9/10){
+ #achievements{min-height:0;padding:78px 0 50px}
+ .trophy-wrap{width:90%;max-width:650px}
+ .trophy-head{display:block}.trophy-total{display:block;margin:12px 0 0}
+ .trophy-head .intro{letter-spacing:.14em;line-height:1.45}
+ .trophy-filter{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:16px 0 8px}
+ .trophy-filter button{justify-content:flex-start;padding:9px 8px;gap:7px;font-size:12px;min-height:48px}
+ .trophy-viewport{margin:0 -2%;border-radius:9px}
+ .trophy-scene{width:238%;left:50%;transform:translateX(-50%);aspect-ratio:1500/516}
+ .trophy-detail{display:block;padding:16px}
+ .trophy-actions{display:grid;grid-template-columns:1fr;margin-top:14px}
+ .trophy-controls{gap:6px}
+ .trophy-controls .btn{font-size:12px;padding:0 8px}
+ .trophy-head p{font-size:15px}
+}
+@media(max-width:360px){.trophy-controls>button:not(.btn){min-width:42px}.trophy-controls{gap:4px}.trophy-detail{padding:12px}#credentialCount{font-size:12px}}
+body.paused #achievements *,#achievements:not(.inView) *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){#achievements *,#credentialDialog *{animation:none!important;transition:none!important}}
+#achievementsTitle{white-space:normal;overflow-wrap:anywhere}
+.trophy-head .intro{white-space:normal}
+@media(min-width:821px) and (min-aspect-ratio:9/10){.trophy-viewport{width:100%;max-width:1150px;margin:0 auto}}

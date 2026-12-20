@@ -25,12 +25,12 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://portfolio.example/","name":"G. Gowtham | Full Stack Developer in Salem, Tamil Nadu","description":"Explore G. Gowtham’s 10 full-stack projects, from Periyar University portals to LearnMate AI and LifeDrop. View skills, download his résumé or get in touch.","mainEntity":{"@type":"Person","name":"G. Gowtham","alternateName":"Gowtham","jobTitle":"Full Stack Developer","url":"https://portfolio.example/","image":"https://portfolio.example/portrait.webp","homeLocation":{"@type":"Place","name":"Salem, Tamil Nadu, India"},"sameAs":["https://github.com/HG12265","https://www.linkedin.com/in/gowtham-g-b75990292"],"knowsAbout":["React.js","Next.js","Node.js","Python","FastAPI","MySQL","MongoDB","Docker"]}}</script>
 <link rel="stylesheet" href="style.css"><script defer src="main.js"></script>
 <link rel="stylesheet" href="deck.css"><script defer src="deck.js"></script>
-<link rel="stylesheet" href="about.css"><script defer src="about.js"></script><link rel="stylesheet" href="flow.css"><script defer src="data.js"></script><script defer src="flow.js"></script><link rel="stylesheet" href="contact.css"><script defer src="contact.js"></script><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script></head>
+<link rel="stylesheet" href="about.css"><script defer src="about.js"></script><link rel="stylesheet" href="flow.css"><script defer src="data.js"></script><script defer src="flow.js"></script><link rel="stylesheet" href="contact.css"><script defer src="contact.js"></script><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script><link rel="stylesheet" href="achievements.css"><script defer src="achievements.js"></script></head>
 <body id="home">
 <div class="hero"><canvas aria-hidden="true"></canvas>
 <header><div class="wrap">
 <a class="brand" href="#home"><svg viewBox="0 0 52 42" aria-hidden="true"><path fill="currentColor" d="M0 16 17 1H51L43 8H20L11 16 26 31 37 20H21L28 13H45L49 17 26 41Z"/></svg>Gowtham<span>.</span></a>
-<nav id="nav"><a href="#home" aria-current="page"><i>01</i> Home</a><a href="#about"><i>02</i> About</a><a href="#projects"><i>03</i> Projects</a><a href="#skills"><i>04</i> Skills</a><a href="#journey"><i>05</i> Journey</a><a href="#contact"><i>06</i> Contact</a></nav>
+<nav id="nav"><a href="#home" aria-current="page"><i>01</i> Home</a><a href="#about"><i>02</i> About</a><a href="#projects"><i>03</i> Projects</a><a href="#skills"><i>04</i> Skills</a><a href="#journey"><i>05</i> Journey</a><a href="#achievements"><i>06</i> Achievements</a><a href="#contact"><i>07</i> Contact</a></nav>
 <a class="btn talk" href="#contact">Let’s talk <b>↗</b></a>
 <button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><em></em><em></em></button>
 </div></header>
@@ -165,10 +165,40 @@
   </div>
 </div>
 </div>
+<div id="achievements" role="region" aria-labelledby="achievementsTitle">
+<div class="trophy-wrap">
+  <div class="trophy-head"><div><div class="intro">06 / Achievements &amp; Certifications</div><h2 id="achievementsTitle">Milestones worth keeping<span>.</span></h2><p>Recognition, learning and professional growth.</p></div><span class="trophy-total">20 CREDENTIALS</span></div>
+  <div class="trophy-filter" role="group" aria-label="Credential categories">
+    <button type="button" data-collection="0" aria-pressed="true"><strong>06</strong> Symposium wins</button>
+    <button type="button" data-collection="1" aria-pressed="false"><strong>08</strong> Course credentials</button>
+    <button type="button" data-collection="2" aria-pressed="false"><strong>03</strong> Projects &amp; internships</button>
+    <button type="button" data-collection="3" aria-pressed="false"><strong>03</strong> Hackathons &amp; events</button>
+  </div>
+  <div class="trophy-viewport"><div class="trophy-scene">
+    <div class="trophy-art" aria-hidden="true"></div>
+    <button type="button" class="credential-frame" aria-label="View selected certificate"><img id="credentialPreview" alt="" width="1600" height="1200" decoding="async"><span class="credential-shine" aria-hidden="true"></span></button>
+    <div class="trophy-glow" aria-hidden="true"></div>
+  </div></div>
+  <div class="trophy-detail">
+    <div class="credential-text" aria-live="polite" aria-atomic="true"><strong id="credentialReward">1st Prize</strong><h3 id="credentialTitle">TechSpark ’26 — Paper Presentation</h3><p id="credentialMeta">AVS Arts &amp; Science College, Omalur · TechSpark 2026</p></div>
+    <div class="trophy-actions">
+      <label class="credential-picker">Choose credential<select id="credentialSelect"></select></label>
+      <div class="trophy-controls"><button type="button" data-credential-step="-1" aria-label="Previous credential">←</button><span id="credentialCount" aria-live="polite">01 / 06</span><button type="button" data-credential-step="1" aria-label="Next credential">→</button><button type="button" class="btn primary" id="openCredential">View certificate</button></div>
+    </div>
+  </div>
+</div>
+</div>
+<dialog id="credentialDialog" aria-labelledby="credentialDialogTitle">
+  <form method="dialog" class="credential-dialog-bar"><strong>Certificate details</strong><button type="submit" aria-label="Close certificate">×</button></form>
+  <div class="credential-dialog-body">
+    <img id="credentialFullImage" alt="" width="1600" height="1200" decoding="async">
+    <article><div class="credential-dialog-award"></div><h3 id="credentialDialogTitle">Certificate</h3><p class="credential-dialog-meta"></p><p class="credential-dialog-description"></p><a class="btn" id="credentialOriginal" target="_blank" rel="noopener noreferrer">Open original image</a></article>
+  </div>
+</dialog>
 <div id="contact" role="region" aria-labelledby="contactTitle">
 <div class="workspace">
 <div class="connect">
-<div class="intro">06 / Contact</div>
+<div class="intro">07 / Contact</div>
 <h2 id="contactTitle">Let’s build<br>together<span>.</span></h2>
 <div class="routes"><div class="mailRoute"><button id="copyMail" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 6V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h2"/></svg></button></div></div>
 </div>
