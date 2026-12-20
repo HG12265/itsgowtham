@@ -32,7 +32,7 @@ function animate(now){
  renderCard();raf=requestAnimationFrame(animate)
 }
 function startSwing(){if(!raf&&active&&!stopped)raf=requestAnimationFrame(animate)}
-const sections=['contact','skills','projects','about','home'].map(id=>document.getElementById(id))
+const sections=['contact','journey','skills','projects','about','home'].map(id=>document.getElementById(id))
 let lastSection
 function updateNav(){
  const section=sections.find(node=>node.getBoundingClientRect().top<innerHeight*.48)
