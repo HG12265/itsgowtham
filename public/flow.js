@@ -4,7 +4,7 @@ const root=$('#projects'),flow=$('.flow'),track=$('.track'),detail=$('.caseStudy
 const N=records.length,num=i=>String(i+1).padStart(2,'0')
 const button=(parent,cls,label,fn)=>{
  const el=document.createElement('button')
- el.className=cls;el.setAttribute('aria-label',label);el.onclick=fn;parent.append(el);return el
+ el.className=cls;if(label)el.setAttribute('aria-label',label);el.onclick=fn;parent.append(el);return el
 }
 let current=0,swiped=false,drag=null
 const slides=records.map((r,i)=>{
@@ -53,20 +53,25 @@ function openDetail(){
 detail.onclick=e=>{const r=detail.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)detail.close()}
 $('#view').onclick=openDetail
 root.querySelectorAll('.step').forEach((b,j)=>b.onclick=()=>show(current+(j?1:-1)))
-function closeSearch(){list.hidden=true;input.setAttribute('aria-expanded',false);input.value=''}
+const toggleButton=$('#drop')
+function setResultsOpen(open){
+ list.hidden=!open
+ toggleButton.setAttribute('aria-expanded',String(open))
+}
+function closeSearch(){setResultsOpen(false);input.value=''}
 function search(){
  const q=input.value.trim().toLowerCase()
- list.replaceChildren();list.hidden=false;input.setAttribute('aria-expanded',true)
+ list.replaceChildren();setResultsOpen(true)
  records.forEach((r,i)=>{
  if(!(num(i)+' '+names[i]+' '+r[0]+' '+r[1]+' '+Object.values(r[6]).join(' ')).toLowerCase().includes(q))return
- const b=button(list,'',names[i],()=>{show(i);closeSearch();$('#view').focus({preventScroll:true})})
+ const b=button(list,'',null,()=>{show(i);closeSearch();$('#view').focus({preventScroll:true})})
  b.innerHTML='<span>'+num(i)+'</span>'+names[i]
  if(current===i)b.setAttribute('aria-current','true')
  })
  if(!list.children.length)list.textContent='No matching projects'
 }
 input.oninput=input.onclick=search
-$('#drop').onclick=()=>{if(list.hidden){input.focus();search()}else closeSearch()}
+toggleButton.onclick=()=>{if(list.hidden){input.focus();search()}else closeSearch()}
 document.addEventListener('click',e=>{if(!e.target.closest('.finder'))closeSearch()})
 $('.finder').addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget)&&e.relatedTarget)closeSearch()})
 document.addEventListener('keydown',e=>{
