@@ -25,34 +25,94 @@ const entries=[
 [3,"District Level Neighbourhood Youth Parliament 2024","Nehru Yuva Kendra Salem & NSS AVS College","5 March 2024","Participation","District-level youth parliament and civic leadership event.","district-youth-parliament-2024.jpeg"]
 ]
 const q=s=>room.querySelector(s), filters=[...room.querySelectorAll('[data-collection]')]
-const select=q('#credentialSelect'), preview=q('#credentialPreview'), title=q('#credentialTitle'), description=q('#credentialMeta'), reward=q('#credentialReward'), count=q('#credentialCount'), dialog=document.getElementById('credentialDialog')
-const fullLink=dialog.querySelector('#credentialOriginal'), fullImage=dialog.querySelector('#credentialFullImage')
+const preview=q('#credentialPreview'),dialog=document.getElementById('credentialDialog')
+const fullLink=dialog.querySelector('#credentialOriginal'),fullImage=dialog.querySelector('#credentialFullImage')
 const source='https://itsgowtham.vercel.app/'
-let category=0,index=0,loaded=false
-const group=()=>entries.filter(e=>e[0]===category)
 const file=e=>'credential-'+e[6].replace(/\.[^.]+$/,'.webp')
-function render(){
- const list=group(),e=list[index]
- title.textContent=e[1];description.textContent=e[2]+' · '+e[3];reward.textContent=e[4]
- count.textContent=String(index+1).padStart(2,'0')+' / '+String(list.length).padStart(2,'0')
- select.value=String(index)
- preview.alt='Certificate: '+e[1]
- if(loaded)preview.src=file(e)
- q('.credential-frame').setAttribute('aria-label','View certificate: '+e[1])
+const pages=filters.map((_,i)=>entries.filter(e=>e[0]===i))
+const cover=q('.hb-cover'),spread=q('.hb-spread'),frame=q('.credential-frame'),art=q('.hb-art')
+const mobile=matchMedia('(max-width:740px),(max-aspect-ratio:4/5)'),reduce=matchMedia('(prefers-reduced-motion:reduce)')
+let category=1,index=0,loaded=false,leaf
+const group=()=>pages[category]
+const num=n=>String(n).padStart(2,'0')
+function render(direction=0){
+ const e=group()[index],motion=direction&&!reduce.matches&&!document.body.classList.contains('paused')
+ leaf?.remove()
+ if(motion&&!mobile.matches){
+  const sheet=document.createElement('div')
+  leaf=sheet;sheet.className='hb-leaf'
+  const old=spread.children[direction>0?1:0].cloneNode(true)
+  old.querySelectorAll('[id]').forEach(el=>el.removeAttribute('id'))
+  sheet.inert=true;sheet.append(old);spread.append(sheet)
+  const a=sheet.animate([{transform:'rotateY(0deg)'},{transform:'rotateY('+(-direction*178)+'deg)'}],{duration:580,easing:'cubic-bezier(.32,.05,.22,1)'})
+  a.onfinish=()=>sheet.remove()
+  sheet.style[direction>0?'right':'left']='0'
+  sheet.style.transformOrigin=direction>0?'left':'right'
+ }
+ filters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===category)))
+ q('#credentialTitle').textContent=e[1]
+ q('#credentialMeta').textContent=e[2]
+ q('#credentialReward').textContent=e[4]+'  ·  '+e[3]
+ q('#credentialCount').textContent=num(index+1)+' / '+num(group().length)
+ art.style.backgroundPosition=(category%2*100)+'% '+(category>1?100:0)+'%'
+ frame.setAttribute('aria-label','View certificate: '+e[1])
+ preview.alt=e[1]
+ if(loaded){
+  preview.style.visibility="hidden"
+  const fit=()=>{if(!preview.naturalWidth)return
+   const r=preview.naturalWidth/preview.naturalHeight
+   preview.parentElement.style.width='min(100cqw,'+(100*r)+'cqh)'
+   preview.parentElement.style.aspectRatio=String(r)
+   preview.style.visibility='visible'
+  }
+  preview.onload=fit;preview.src=file(e);if(preview.complete)fit()
+ }
+ if(motion){
+  art.getAnimations().forEach(a=>a.cancel())
+  art.animate([{transform:'perspective(600px) rotateX(-86deg)',opacity:0},{transform:'perspective(600px) rotateX(6deg)',opacity:1,offset:.8},{transform:'none',opacity:1}],{duration:520,delay:mobile.matches?0:280,fill:'backwards'})
+  if(mobile.matches)frame.animate([{opacity:0,transform:'translateX('+direction*25+'px)'},{opacity:1,transform:'none'}],{duration:300})
+ }
 }
-function choose(c){
- category=c;index=0;filters.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===c)))
- select.replaceChildren(...group().map((e,i)=>new Option(e[1],String(i))))
- render()
+function step(d){index=(index+d+group().length)%group().length;render(d)}
+filters.forEach((b,i)=>b.onclick=()=>{if(i===category)return;const d=Math.sign(i-category);category=i;index=0;render(d)})
+room.querySelectorAll('[data-credential-step]').forEach(b=>b.onclick=()=>step(Number(b.dataset.credentialStep)))
+const input=q('.hb-find input'),results=q('#hb-results')
+function search(){
+ const matches=entries.filter(e=>e.slice(1,6).join(' ').toLowerCase().includes(input.value.trim().toLowerCase()))
+ results.replaceChildren(...matches.map(e=>{
+  const b=document.createElement('button');b.textContent=e[1]+' · '+e[2]
+  b.onclick=()=>{category=e[0];index=group().indexOf(e);input.value='';results.hidden=true;render(1);frame.focus({preventScroll:true})}
+  return b
+ }))
+ if(!matches.length)results.textContent='No matching credentials'
+ results.hidden=false
 }
-function step(d){index=(index+d+group().length)%group().length;render()}
-filters.forEach((b,i)=>b.addEventListener('click',()=>choose(i)))
-select.addEventListener('change',()=>{index=Number(select.value);render()})
-room.querySelectorAll('[data-credential-step]').forEach(b=>b.addEventListener('click',()=>step(Number(b.dataset.credentialStep))))
+input.oninput=input.onclick=search
+q('.hb-find').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))results.hidden=true}
+room.onkeydown=e=>{
+ if(e.target.closest('.hb-find')){
+  if(e.key==='Escape'){results.hidden=true;input.focus()}
+  if(e.target===input&&['ArrowDown','Enter'].includes(e.key)){e.preventDefault();if(results.hidden)search();results.firstElementChild?.focus()}
+  return
+ }
+ if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
+}
+let start
+cover.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
+cover.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*1.6){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}start=null}
 const open=()=>{const e=group()[index];dialog.querySelector('h3').textContent=e[1];dialog.querySelector('.credential-dialog-meta').textContent=e[2]+' · '+e[3];dialog.querySelector('.credential-dialog-award').textContent=e[4];dialog.querySelector('.credential-dialog-description').textContent=e[5];fullImage.src=file(e);fullImage.alt='Original certificate image: '+e[1];fullLink.href=e[6]==='nptel-python-elite.jpg'?source+'assets/NPTEL26CS84S46490101104522103.pdf':source+'certificates/'+e[6];fullLink.textContent=e[6]==='nptel-python-elite.jpg'?'Open original PDF':'Open original image';dialog.showModal()}
-q('.credential-frame').addEventListener('click',open)
-q('#openCredential').addEventListener('click',open)
-dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
-choose(0)
-new IntersectionObserver(([e],observer)=>{room.classList.toggle('inView',e.isIntersecting);if(e.isIntersecting&&!loaded){loaded=true;room.classList.add('art-loaded');render()}},{rootMargin:'150px'}).observe(room)
+frame.onclick=q('#openCredential').onclick=open
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+const zoom=dialog.querySelector('.hb-zoom'),[minus,reset,plus]=dialog.querySelectorAll('button')
+let scale=1
+function resize(n){
+ scale=Math.max(1,Math.min(4,n));minus.disabled=scale===1;plus.disabled=scale===4
+ reset.textContent=scale*100+'%'
+ fullImage.style.width=fullImage.style.height=reset.textContent
+ zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2;zoom.scrollTop=(zoom.scrollHeight-zoom.clientHeight)/2
+}
+minus.onclick=()=>resize(scale-.5);plus.onclick=()=>resize(scale+.5);reset.onclick=dialog.onclose=()=>resize(1)
+resize(1);render()
+new IntersectionObserver(([e],observer)=>{if(e.isIntersecting){loaded=true;observer.disconnect();room.classList.add('hb-ready');render()}},{rootMargin:'180px'}).observe(room)
 })()

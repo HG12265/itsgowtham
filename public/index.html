@@ -163,32 +163,26 @@
 </div>
 </div>
 <div id="achievements" role="region" aria-labelledby="achievementsTitle">
-<div class="trophy-wrap">
-  <div class="trophy-head"><div><div class="intro">06 / Achievements &amp; Certifications</div><h2 id="achievementsTitle">Milestones worth keeping<span>.</span></h2><p>Recognition, learning and professional growth.</p></div><span class="trophy-total">20 CREDENTIALS</span></div>
-  <div class="trophy-filter" role="group" aria-label="Credential categories">
-    <button type="button" data-collection="0" aria-pressed="true"><strong>06</strong> Symposium wins</button>
-    <button type="button" data-collection="1" aria-pressed="false"><strong>08</strong> Course credentials</button>
-    <button type="button" data-collection="2" aria-pressed="false"><strong>03</strong> Projects &amp; internships</button>
-    <button type="button" data-collection="3" aria-pressed="false"><strong>03</strong> Hackathons &amp; events</button>
-  </div>
-  <div class="trophy-viewport"><div class="trophy-scene">
-    <div class="trophy-art" aria-hidden="true"></div>
-    <button type="button" class="credential-frame" aria-label="View selected certificate"><img id="credentialPreview" alt="" width="1600" height="1200" decoding="async"><span class="credential-shine" aria-hidden="true"></span></button>
-    <div class="trophy-glow" aria-hidden="true"></div>
-  </div></div>
-  <div class="trophy-detail">
-    <div class="credential-text" aria-live="polite" aria-atomic="true"><strong id="credentialReward">1st Prize</strong><h3 id="credentialTitle">TechSpark ’26 — Paper Presentation</h3><p id="credentialMeta">AVS Arts &amp; Science College, Omalur · TechSpark 2026</p></div>
-    <div class="trophy-actions">
-      <label class="credential-picker">Choose credential<select id="credentialSelect"></select></label>
-      <div class="trophy-controls"><button type="button" data-credential-step="-1" aria-label="Previous credential">←</button><span id="credentialCount" aria-live="polite">01 / 06</span><button type="button" data-credential-step="1" aria-label="Next credential">→</button><button type="button" class="btn primary" id="openCredential">View certificate</button></div>
-    </div>
-  </div>
+<div class="hb">
+ <div class="hb-top"><h2 id="achievementsTitle">The Honors Book<span>.</span></h2>
+ <div class="hb-find"><input type="search" aria-label="Find credential" placeholder="Find credential" autocomplete="off" aria-controls="hb-results"><div id="hb-results" hidden></div></div></div>
+ <div class="hb-tabs" role="group" aria-label="Credential categories">
+ <button data-collection="0">Honors <small>06</small></button><button data-collection="1">Certifications <small>08</small></button><button data-collection="2">Internships <small>03</small></button><button data-collection="3">Events <small>03</small></button></div>
+ <div class="hb-cover">
+  <div class="hb-spread">
+   <div class="hb-left"><div class="hb-art" aria-hidden="true"></div>
+    <div aria-live="polite" aria-atomic="true"><h3 id="credentialTitle"></h3><p id="credentialMeta"></p><p id="credentialReward"></p></div></div>
+   <div class="hb-right"><button class="credential-frame" aria-label="View selected certificate"><span><img id="credentialPreview" alt="" decoding="async"></span></button>
+   <button class="btn primary" id="openCredential">View certificate ↗</button></div>
+  </div><div class="hb-ribbon"></div>
+ </div>
+ <div class="hb-controls"><button data-credential-step="-1" aria-label="Previous credential">←</button><strong id="credentialCount"></strong><button data-credential-step="1" aria-label="Next credential">→</button></div>
 </div>
 </div>
 <dialog id="credentialDialog" aria-labelledby="credentialDialogTitle">
-  <form method="dialog" class="credential-dialog-bar"><strong>Certificate details</strong><button type="submit" aria-label="Close certificate">×</button></form>
+  <form method="dialog" class="credential-dialog-bar"><strong>Certificate</strong><button type="button" aria-label="Zoom out">−</button><button type="button" aria-label="Reset zoom">100%</button><button type="button" aria-label="Zoom in">+</button><button type="submit" aria-label="Close certificate">×</button></form>
   <div class="credential-dialog-body">
-    <img id="credentialFullImage" alt="" width="1600" height="1200" decoding="async">
+    <div class="hb-zoom" tabindex="0" aria-label="Certificate preview"><img id="credentialFullImage" alt=""></div>
     <article><div class="credential-dialog-award"></div><h3 id="credentialDialogTitle">Certificate</h3><p class="credential-dialog-meta"></p><p class="credential-dialog-description"></p><a class="btn" id="credentialOriginal" target="_blank" rel="noopener noreferrer">Open original image</a></article>
   </div>
 </dialog>
