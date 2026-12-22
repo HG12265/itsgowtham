@@ -106,3 +106,11 @@ main{flex-direction:column;justify-content:center;gap:4em;padding:4em 0}section{
 #stack .pause:after{inset:-1.65cqw}
 #stack .pause:hover{border-color:#ff667c}
 #stack :is(.plate,.chip,.floor){pointer-events:none}
+
+/* Scroll-time scheduling: allow native scrolling and keep expensive ambient
+   effects at their current frame until the page is idle. Interactive gestures
+   and section navigation remain available. */
+html:is(.is-scrolling,.modal-open,.page-hidden) :is(.hero .float,.hero .chip,.hero .floor,.hero footer b,.ribbon-tracer),
+html:is(.is-scrolling,.modal-open,.page-hidden) :is(.hero .chip,.hero .case,.hero .cursor,.hero .screen,.primary,.deckHint i,.journey-stage,.journey-platform,#consoleStatus)::before,
+html:is(.is-scrolling,.modal-open,.page-hidden) :is(.hero .chip,.hero .case,.hero .cursor,.hero .screen,#consoleStatus)::after,
+.hero:not(.inView) footer b{animation-play-state:paused!important}

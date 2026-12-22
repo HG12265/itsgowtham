@@ -99,18 +99,20 @@ document.addEventListener('keydown',e=>{
  }
 })
 flow.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;swiped=false;drag=e}
+const tiltFlow=nextFrame((x,y)=>{
+ if(!decorativeMotion()||drag)return
+ const box=flow.getBoundingClientRect()
+ flow.style.setProperty('--yaw',((x/innerWidth-.5)*6)+'deg')
+ flow.style.setProperty('--pitch',((.5-(y-box.top)/box.height)*5)+'deg')
+})
 flow.onpointermove=e=>{
  if(drag&&drag.pointerId===e.pointerId){
  const x=e.clientX-drag.clientX
  if(Math.abs(x)>8){flow.setPointerCapture(e.pointerId);swiped=true}
  if(swiped&&!stopped)flow.style.translate=limit(x*.45,100)+'px'
- }else if(e.pointerType==='mouse'&&!stopped){
- const box=flow.getBoundingClientRect()
- flow.style.setProperty('--yaw',((e.clientX/innerWidth-.5)*6)+'deg')
- flow.style.setProperty('--pitch',((.5-(e.clientY-box.top)/box.height)*5)+'deg')
- }
+ }else if(e.pointerType==='mouse'&&decorativeMotion())tiltFlow(e.clientX,e.clientY)
 }
-flow.onpointerleave=()=>{flow.style.removeProperty('--yaw');flow.style.removeProperty('--pitch')}
+flow.onpointerleave=()=>{tiltFlow.cancel();flow.style.removeProperty('--yaw');flow.style.removeProperty('--pitch')}
 flow.onpointerup=flow.onpointercancel=e=>{
  if(!drag)return
  const x=e.clientX-drag.clientX

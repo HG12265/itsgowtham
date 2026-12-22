@@ -19,12 +19,13 @@
    if(target===undefined||e.altKey||e.ctrlKey||e.metaKey)return
    e.preventDefault();select(target,true)
   })
-  button.addEventListener('pointermove',e=>{
-   if(e.pointerType!=='mouse'||document.body.classList.contains('paused')||matchMedia('(prefers-reduced-motion:reduce)').matches)return
+  const tiltStage=nextFrame(x=>{
+   if(!decorativeMotion())return
    const rect=button.getBoundingClientRect()
-   button.style.setProperty('--tilt',((e.clientX-rect.left)/rect.width-.5)*10+'deg')
-  },{passive:true})
-  button.addEventListener('pointerleave',()=>button.style.removeProperty('--tilt'))
+   button.style.setProperty('--tilt',((x-rect.left)/rect.width-.5)*10+'deg')
+  })
+  button.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&decorativeMotion())tiltStage(e.clientX)},{passive:true})
+  button.addEventListener('pointerleave',()=>{tiltStage.cancel();button.style.removeProperty('--tilt')})
  }
  area.querySelectorAll('[data-direction]').forEach(button=>button.addEventListener('click',()=>select(active+Number(button.dataset.direction))))
  new IntersectionObserver(([entry])=>area.classList.toggle('inView',entry.isIntersecting)).observe(area)

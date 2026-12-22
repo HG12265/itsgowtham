@@ -132,10 +132,20 @@ room.onkeydown=e=>{
  }
  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowLeft'?-1:1)}
 }
-let start
-cover.ontouchstart=e=>{start=e.touches.length===1?e.touches[0]:null}
-cover.ontouchend=e=>{if(!start)return;const t=e.changedTouches[0],dx=t.clientX-start.clientX
- if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(t.clientY-start.clientY)*1.6){if(e.cancelable)e.preventDefault();step(dx>0?-1:1)}start=null}
+// Native vertical scrolling remains available on the book; swipe horizontally to turn pages.
+let start,suppressClick=false
+cover.addEventListener('pointerdown',e=>{
+ suppressClick=false
+ start=e.isPrimary&&e.pointerType==='touch'?{x:e.clientX,y:e.clientY,id:e.pointerId}:null
+},{passive:true})
+cover.addEventListener('pointercancel',()=>{start=null},{passive:true})
+cover.addEventListener('pointerup',e=>{
+ if(!start||e.pointerId!==start.id)return
+ const dx=e.clientX-start.x,dy=e.clientY-start.y
+ start=null
+ if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.6){suppressClick=true;step(dx>0?-1:1)}
+},{passive:true})
+cover.addEventListener('click',e=>{if(suppressClick&&e.detail){suppressClick=false;e.preventDefault();e.stopImmediatePropagation()}},true)
 const zoom=dialog.querySelector('.hb-zoom'),[minus,reset,plus]=dialog.querySelectorAll('button')
 let scale=1
 const article=dialog.querySelector('article')

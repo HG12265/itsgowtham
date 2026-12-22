@@ -55,3 +55,6 @@
 @media(prefers-reduced-motion:reduce){#skills *{animation:none!important;transition:none!important}}
 #skillInfo article button{height:auto;border-radius:0;background:none}#skillInfo form{z-index:1}
 .cap,#skillInfo article span{color:white}
+
+/* Use a composited opacity ripple instead of animating brightness and blur on 15 keys. */
+.deckKey .key-light{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:radial-gradient(ellipse at 50% 80%,#ff254b94,transparent 78%);box-shadow:inset 0 0 6px #ff375e8c}

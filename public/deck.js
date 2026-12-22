@@ -38,18 +38,24 @@ const caps=[
 ]
 const reduced=()=>stopped||matchMedia('(prefers-reduced-motion: reduce)').matches
 let timer
+function light(key,duration,delay){
+ const overlay=key.lastElementChild
+ overlay.getAnimations().forEach(a=>a.cancel())
+ overlay.animate([{opacity:0},{opacity:1},{opacity:0}],{duration,delay})
+}
 caps.forEach(([g,name,x,y,w,h,cx,cy,iw,description,alias],i)=>{
  const {group,title,copy}=groups[g],key=document.createElement('button')
  key.className='deckKey';key.setAttribute('aria-label',name)
  key.style.cssText='left:'+(x-80)/15.12+'%;top:'+(y-205)/6.5+'%;width:'+w/15.12+'%;height:'+h/6.5+'%;--bg:'+167200/w+'% '+94100/h+'%;--pos:'+100*x/(1672-w)+'% '+100*y/(941-h)+'%;--iw:'+iw/50+';--icon:'+(.56*(iw/2-cx))+'px '+(.56*(25-cy))+'px;--is:936.32px 526.96px'
- key.innerHTML='<span class="cap"><i></i><strong>'+name+'</strong></span>'
+ key.innerHTML='<span class="cap"><i></i><strong>'+name+'</strong></span><span class="key-light" aria-hidden="true"></span>'
  group.append(key);keys.push(key)
  key.onclick=()=>{
  clearTimeout(timer)
- if(!reduced())keys.forEach(k=>{
- const delay=Math.hypot(k.offsetLeft-key.offsetLeft,k.offsetTop-key.offsetTop)/board.offsetWidth*370
- k.animate([{filter:'brightness(1)'},{filter:'brightness(1.65) drop-shadow(0 0 9px crimson)'},{filter:'brightness(1)'}],{duration:390,delay})
- })
+ if(!reduced()){
+ const x=key.offsetLeft,y=key.offsetTop,width=board.offsetWidth
+ const delays=keys.map(k=>Math.hypot(k.offsetLeft-x,k.offsetTop-y)/width*370)
+ keys.forEach((k,j)=>light(k,390,delays[j]))
+ }
  const article=info.querySelector('article')
  article.innerHTML='<small>0'+(g+1)+' / '+title+'</small><h3 id="keyTitle">'+name+'</h3><p>'+description+'</p><p>'+copy+'</p>'
  const matches=records.map((r,j)=>({r,j})).filter(({r})=>{
@@ -69,12 +75,13 @@ caps.forEach(([g,name,x,y,w,h,cx,cy,iw,description,alias],i)=>{
  }
 })
 info.onclick=e=>{if(e.target===info)info.close()}
-board.onpointermove=e=>{
- if(reduced()||e.pointerType!=='mouse'||innerWidth<761)return
+const tiltBoard=nextFrame((x,y)=>{
+ if(!decorativeMotion()||innerWidth<761)return
  const b=board.parentNode.getBoundingClientRect()
- board.style.transform='rotateX('+(0.5-(e.clientY-b.top)/b.height)*5+'deg) rotateY('+((e.clientX-b.left)/b.width-.5)*6+'deg)'
-}
-board.onpointerleave=()=>board.style.transform=''
+ board.style.transform='rotateX('+(0.5-(y-b.top)/b.height)*5+'deg) rotateY('+((x-b.left)/b.width-.5)*6+'deg)'
+})
+board.onpointermove=e=>{if(e.pointerType==='mouse'&&decorativeMotion())tiltBoard(e.clientX,e.clientY)}
+board.onpointerleave=()=>{tiltBoard.cancel();board.style.transform=''}
 board.onkeydown=e=>{
  const idx=keys.indexOf(e.target)
  if(idx<0||!e.key.startsWith('Arrow'))return
@@ -86,10 +93,21 @@ board.onkeydown=e=>{
  const next=keys.filter(k=>e.key==='ArrowUp'?dy(k)<-30:e.key==='ArrowDown'?dy(k)>30:Math.abs(dy(k))<30&&(e.key==='ArrowLeft'?dx(k)<-20:dx(k)>20)).sort((p,q)=>score(p)-score(q))[0]
  next?.focus()
 }
+// Reveal the keyboard once per visit, after the page settles. Avoid 15 live filter layers.
+let ready=false,entered=false,entrance=[]
+function reveal(){
+ if(!ready||entered||!decorativeMotion())return
+ entered=true
+ entrance=[board.animate([{opacity:0,transform:'translateY(30px) rotateX(9deg)'},{opacity:1,transform:'none'}],{duration:550,easing:'ease-out'})]
+ keys.forEach((k,j)=>light(k,420,j*40))
+}
+function cancelEntrance(){
+ entrance.forEach(a=>a.cancel());entrance=[]
+ keys.forEach(k=>k.lastElementChild.getAnimations().forEach(a=>a.cancel()))
+}
 new IntersectionObserver(([entry])=>{
- if(entry.isIntersecting&&!reduced()){
- board.animate([{opacity:0,transform:'translateY(40px) rotateX(12deg)'},{opacity:1,transform:'none'}],{duration:690,easing:'ease-out'})
- keys.forEach((k,j)=>k.animate([{filter:'brightness(.6)'},{filter:'brightness(1.6)'},{filter:'none'}],{duration:600,delay:j*55}))
- }
+ ready=entry.isIntersecting&&entry.intersectionRatio>=.12
+ if(ready)reveal();else{entered=false;cancelEntrance()}
 },{threshold:.12}).observe(area)
+document.addEventListener('portfolio:motion',()=>{if(decorativeMotion())reveal();else cancelEntrance()})
 })()
