@@ -263,3 +263,49 @@ dialog:is(#skillInfo,[aria-labelledby=profile]){border:1px solid #803040;border-
  #contact .dispatch{left:0;max-width:calc(100% - 126px)}
  #contact{padding-bottom:114px}
 }
+
+/* Interaction feedback stays independent of the scene transforms. */
+header nav a::after{
+ transform-origin:left center;
+ transition:transform .22s cubic-bezier(.2,.75,.3,1)
+}
+header nav a:focus-visible::after{transform:scaleX(1)}
+:is(.hero,#about,#projects,#achievements,#contact,header) .btn,
+.social a,.routes a,#copyMail,.step,.hb-controls button{
+ transition:scale .16s ease-out,transform .18s ease-out,color .16s,border-color .16s
+}
+.source :is(input,textarea){
+ transition:border-color .16s,outline-color .16s,background-color .16s
+}
+.source :is(input,textarea):user-invalid{
+ border-color:#ff5368;outline:2px dashed #ff5368;outline-offset:2px
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ body:not(.paused) :is(.social,.routes) a:is(:hover,:focus-visible){scale:1.035}
+ body:not(.paused) :is(.step,.hb-controls button):hover{scale:1.06}
+ /* Smooth only the existing hover zoom. Preserve the slide's 3D transform timing. */
+ body:not(.paused) .slide.center{
+  transition-property:transform,opacity,filter,scale;
+  transition-duration:.62s,.38s,.4s,.2s;
+  transition-timing-function:cubic-bezier(.22,.7,.18,1),ease,ease,ease-out
+ }
+ body:not(.paused) .slide.center:hover{transition-duration:.25s,.25s,.25s,.2s}
+ body:not(.paused) .deckKey:not(:active) .cap{
+  transition:transform .18s cubic-bezier(.2,.85,.35,1.25),filter .18s
+ }
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.paused) :is(.btn,.social a,.routes a,#copyMail,.step,.hb-controls button):not(:disabled):active{
+  scale:.965;transition-duration:55ms
+ }
+ body:not(.paused) .btn:not(:disabled):active{transform:translateY(1px)}
+}
+@media(hover:none){
+ .btn:hover:not(:active){transform:none}
+ .slide.center:hover{scale:1}
+ .deckKey:hover:not(:active,:focus-visible){filter:none}
+ .deckKey:hover:not(:active,:focus-visible) .cap{filter:none;transform:none}
+ .deckKey:hover:not(:active,:focus-visible)::before{opacity:0}
+ header nav a:active,.social a:active,.routes a:active{color:var(--scene-accent)}
+}
+.btn:focus-visible{border-color:#ff7187;box-shadow:0 0 14px #ff002648}
