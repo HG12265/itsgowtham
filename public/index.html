@@ -36,7 +36,7 @@
  animation:g-pool 3000ms both
 }
 @keyframes g-pool{0%,92%,100%{opacity:0}30%{opacity:.25}60%,72%{opacity:.8}}
-/* The flare starts behind the completed metal face, before the flight. */
+/* The flare starts behind the completed plasma emblem, before the flight. */
 #g-intro .g-spark{width:min(96vw,calc(var(--size)*3.1));aspect-ratio:8/3;background:url(ember-alpha.webp) 0 0/400% 600%;mix-blend-mode:screen;animation:ember-x 200ms steps(4) 1740ms 6,ember-y 1200ms steps(6) 1740ms,ember-fade 1200ms 1740ms both}
 @keyframes ember-x{to{background-position-x:133.333333%}}
 @keyframes ember-y{to{background-position-y:120%}}
@@ -45,11 +45,11 @@
 #g-intro .g-line{filter:drop-shadow(0 0 .55px red) drop-shadow(0 0 .3px #ff0033);animation:g-trace 1091ms 245ms linear both}
 #g-intro .g-tip{filter:drop-shadow(0 0 .8px white) drop-shadow(0 0 1px red);animation:g-trace 1091ms 245ms linear both,g-spark 1091ms 245ms both}
 @keyframes g-spark{0%,100%{opacity:0}10%,90%{opacity:1}}
-#g-intro .g-metal{animation:g-fill 409ms 1214ms both}
-#g-intro .g-shine{filter:blur(.65px);animation:g-glint 500ms 1240ms both}
+#g-intro .g-plasma{animation:g-fill 409ms 1214ms both}
+#g-intro .g-pulse{animation:g-plasma-pulse 500ms 1240ms both}
 @keyframes g-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes g-fill{from{opacity:0}to{opacity:1}}
-@keyframes g-glint{from{transform:translateX(-32px);opacity:0}50%{opacity:.58}to{transform:translateX(60px);opacity:0}}
+@keyframes g-plasma-pulse{0%{opacity:.25}50%{opacity:1}100%{opacity:.72}}
 @keyframes g-out{0%,72%{opacity:1}100%{opacity:0}}
 header.g-arrival{animation:none}
 body:has(>#g-intro) .brand svg{visibility:hidden}
@@ -70,31 +70,60 @@ body:has(>#g-intro) .brand svg{visibility:hidden}
  <div class="g-spark"></div>
  <svg viewBox="0 0 52 42" fill="none">
   <defs>
-   <linearGradient id="g-ruby" x2=".37" y2="1">
-    <stop stop-color="#670012"/><stop offset=".14" stop-color="#fa2441"/>
-    <stop offset=".23" stop-color="#ff939c"/><stop offset=".26" stop-color="#ff4655"/>
-    <stop offset=".44" stop-color="#bf001b"/><stop offset=".51" stop-color="#71000f"/>
-    <stop offset=".525" stop-color="#e4102a"/><stop offset=".74" stop-color="#ff3545"/>
-    <stop offset=".94" stop-color="#940019"/><stop offset="1" stop-color="#ff5268"/>
+   <linearGradient id="g-plasma-base" x1="0" y1="0" x2=".93" y2="1">
+    <stop stop-color="#280006"/><stop offset=".33" stop-color="#80091b"/><stop offset=".60" stop-color="#230006"/><stop offset="1" stop-color="#6c0012"/>
    </linearGradient>
-   <linearGradient id="g-bevel" x2=".8" y2=".6">
-    <stop stop-color="#fff"/><stop offset=".25" stop-color="#ff9da2"/><stop offset=".46" stop-color="#57000c"/>
-    <stop offset=".64" stop-color="#fff"/><stop offset=".88" stop-color="#850011"/><stop offset="1" stop-color="#ff8890"/>
+   <radialGradient id="g-plasma-hot"><stop stop-color="#ff3152" stop-opacity=".84"/><stop offset=".48" stop-color="#ea001b" stop-opacity=".46"/><stop offset="1" stop-color="#d40024" stop-opacity="0"/></radialGradient>
+   <linearGradient id="g-plasma-filament" gradientUnits="userSpaceOnUse" x1="5" y1="4" x2="46" y2="39">
+    <stop stop-color="#ff2141" stop-opacity=".28"/><stop offset=".22" stop-color="#ff5970"/><stop offset=".39" stop-color="#ffd0ca"/><stop offset=".56" stop-color="#ff3652"/><stop offset=".72" stop-color="#fff0e9"/><stop offset="1" stop-color="#ff1239" stop-opacity=".55"/>
    </linearGradient>
-   <pattern id="g-grain" width="1" height=".38" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
-    <path d="M0 .1H1" stroke="white" stroke-width=".07" opacity=".16"/>
-   </pattern>
+   <filter id="g-plasma-halo" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation=".88"/></filter>
+   <filter id="g-plasma-soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".30"/></filter>
+   <g id="g-plasma-streams" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-2 21C3 19 1 14 7 12S14 9 17 5 27 1 32 5 43 7 53 0"/>
+    <path d="M-3 16C5 14 6 18 12 13S17 3 22 5 34 9 39 4 47 3 53 3"/>
+    <path d="M-1 20C6 15 8 11 12 16S15 24 19 26 25 24 27 29 26 38 32 44"/>
+    <path d="M0 16C5 19 4 23 10 24S18 19 18 27 20 34 26 37 30 42 30 44"/>
+    <path d="M8 17C5 25 12 25 17 27S20 37 25 38 31 33 33 27 33 20 41 17 46 15 52 19"/>
+    <path d="M14 21C12 25 15 28 18 30S23 31 25 36 26 42 32 33 37 27 42 24 45 18 51 17"/>
+    <path d="M22 22C27 18 27 13 34 15S39 20 44 17 48 12 52 12"/>
+    <path d="M20 20C27 20 26 17 32 17S35 22 41 17 45 15 49 16"/>
+   </g>
+   <g id="g-plasma-wisps" fill="none" stroke-linecap="round">
+    <path d="M-2 19C5 14 4 10 11 13S15 11 18 7 26 7 28 4 33 3 36 5 46 5 51 2"/>
+    <path d="M-1 16C4 14 9 15 13 10S18 2 26 2 31 7 36 6 45 1 51 1"/>
+    <path d="M2 17C4 21 6 20 8 24S13 27 16 26 20 27 21 33 24 38 29 40"/>
+    <path d="M4 12C9 14 4 21 12 20S18 23 21 27 17 34 26 35"/>
+    <path d="M10 23C14 23 13 28 16 29S22 27 24 32 23 37 27 39"/>
+    <path d="M25 40C27 33 31 34 31 28S35 24 39 19 45 21 48 16"/>
+    <path d="M25 39C29 36 26 31 30 28S35 29 37 24 40 20 44 20 48 17 50 18"/>
+    <path d="M23 17C27 15 30 14 34 17S41 14 44 15 47 18 50 17"/>
+    <path d="M26 13C30 14 32 20 36 17S42 13 49 14"/>
+    <path d="M8 15C9 13 6 12 10 10S15 10 17 6 23 4 28 3"/>
+    <path d="M13 8C19 9 20 1 26 4S30 8 35 7 44 6 49 4"/>
+    <path d="M15 30C17 28 18 29 20 32S22 37 27 36 32 30 35 29"/>
+   </g>
    <path id="g-shape" pathLength="100"/>
    <clipPath id="g-cut"><use href="#g-shape"/></clipPath>
   </defs>
   <use href="#g-shape" stroke="#ff163c" stroke-width=".18" opacity=".26"/>
   <use class="g-line" href="#g-shape" stroke="#ffe6eb" stroke-width=".33" stroke-dasharray="100"/>
   <use class="g-tip" href="#g-shape" stroke="white" stroke-width=".92" stroke-linecap="round" stroke-dasharray=".6 99.4"/>
-  <g class="g-metal">
-   <use href="#g-shape" y=".85" fill="#52000a" stroke="#bc1736" stroke-width=".14"/>
-   <use href="#g-shape" fill="url(#g-ruby)" stroke="url(#g-bevel)" stroke-width=".44" stroke-linejoin="round"/>
-   <use href="#g-shape" fill="url(#g-grain)"/>
-   <g clip-path="url(#g-cut)"><path class="g-shine" d="M-4 43L30 -1" stroke="#fff" stroke-width="5"/></g>
+  <g class="g-plasma">
+   <use href="#g-shape" fill="url(#g-plasma-base)"/>
+   <g clip-path="url(#g-cut)">
+    <ellipse cx="8" cy="15" rx="15" ry="10" fill="url(#g-plasma-hot)"/>
+    <ellipse cx="26" cy="35" rx="13" ry="12" fill="url(#g-plasma-hot)"/>
+    <ellipse cx="41" cy="6" rx="15" ry="10" fill="url(#g-plasma-hot)" opacity=".7"/>
+    <use href="#g-plasma-streams" stroke="#ff002d" stroke-width="2.6" filter="url(#g-plasma-halo)" opacity=".68"/>
+    <use href="#g-plasma-wisps" stroke="#ff0737" stroke-width=".65" filter="url(#g-plasma-soft)"/>
+    <use href="#g-plasma-streams" stroke="#ff294b" stroke-width=".88" filter="url(#g-plasma-soft)" opacity=".77"/>
+    <use href="#g-plasma-wisps" stroke="url(#g-plasma-filament)" stroke-width=".12" opacity=".64"/>
+    <use href="#g-plasma-streams" stroke="url(#g-plasma-filament)" stroke-width=".22"/>
+    <g class="g-pulse"><use href="#g-plasma-streams" stroke="#ff7d8f" stroke-width=".25" filter="url(#g-plasma-soft)"/></g>
+   </g>
+   <use href="#g-shape" stroke="#ff0b36" stroke-width=".82" filter="url(#g-plasma-halo)" opacity=".68"/>
+   <use href="#g-shape" stroke="#ff4c69" stroke-width=".20" stroke-linejoin="round"/>
   </g>
  </svg>
 </div>
