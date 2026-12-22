@@ -28,16 +28,16 @@
 <link rel="stylesheet" href="about.css"><script defer src="about.js"></script><link rel="stylesheet" href="flow.css"><script defer src="data.js"></script><script defer src="flow.js"></script><link rel="stylesheet" href="contact.css"><script defer src="contact.js"></script><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script><link rel="stylesheet" href="achievements.css"><script defer src="achievements.js"></script><style>
 #g-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;--size:min(48vw,32vh,320px)}
 #g-intro>*{position:absolute}
-#g-intro .g-night{inset:0;background:radial-gradient(ellipse 24% 2% at 50% 71%,#ff002840,transparent),radial-gradient(ellipse 52% 40%,#280209,#060407);animation:g-out 1100ms both}
+#g-intro .g-night{inset:0;background:radial-gradient(ellipse 24% 2% at 50% 71%,#ff002840,transparent),radial-gradient(ellipse 52% 40%,#280209,#060407);animation:g-out 3000ms both}
 #g-intro .g-night:after{content:"";position:absolute;top:69%;height:15%;width:100%;background:repeating-linear-gradient(#0005 0 1px,transparent 1px 4px),radial-gradient(ellipse 18% 50% at 50% 20%,#ff043ba6,transparent);mask-image:radial-gradient(ellipse at top,black,transparent 70%)}
-#g-intro .g-flare{width:76%;height:2px;background:linear-gradient(90deg,transparent,#fb002b 47%,white, #fb002b 53%,transparent);animation:g-flash 320ms both}
+#g-intro .g-flare{width:76%;height:2px;background:linear-gradient(90deg,transparent,#fb002b 47%,white, #fb002b 53%,transparent);animation:g-flash 873ms both}
 #g-intro .g-flare:after{content:"";display:block;margin:-3px auto;width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 8px 4px #ff1237,0 0 32px 10px #f03}
 #g-intro svg{width:var(--size);height:auto;overflow:visible;stroke:none;stroke-width:0;filter:drop-shadow(0 0 12px #ff002a70)}
-#g-intro .g-line{filter:drop-shadow(0 0 .55px red) drop-shadow(0 0 .3px #ff0033);animation:g-trace 400ms 90ms linear both}
-#g-intro .g-tip{filter:drop-shadow(0 0 .8px white) drop-shadow(0 0 1px red);animation:g-trace 400ms 90ms linear both,g-spark 400ms 90ms both}
+#g-intro .g-line{filter:drop-shadow(0 0 .55px red) drop-shadow(0 0 .3px #ff0033);animation:g-trace 1091ms 245ms linear both}
+#g-intro .g-tip{filter:drop-shadow(0 0 .8px white) drop-shadow(0 0 1px red);animation:g-trace 1091ms 245ms linear both,g-spark 1091ms 245ms both}
 @keyframes g-spark{0%,100%{opacity:0}10%,90%{opacity:1}}
-#g-intro .g-metal{animation:g-fill 150ms 445ms both}
-#g-intro .g-shine{filter:blur(1.6px);animation:g-glint 250ms 470ms both}
+#g-intro .g-metal{animation:g-fill 409ms 1214ms both}
+#g-intro .g-shine{filter:blur(1.6px);animation:g-glint 682ms 1282ms both}
 @keyframes g-flash{from{transform:scaleX(.15)}35%{opacity:1}to{opacity:0}}
 @keyframes g-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes g-fill{from{opacity:0}to{opacity:1}}
@@ -101,7 +101,7 @@ body:has(>#g-intro) .brand svg{visibility:hidden}
   {opacity:1,transform:'scale(.96)',offset:.18},
   {opacity:1,transform:'scale(1)',offset:.72,easing:'cubic-bezier(.55,0,.18,1)'},
   {opacity:1,transform:'translate('+x+'px,'+y+'px) scale('+scale+')'}
- ],{duration:1100,fill:'both'})
+ ],{duration:3000,fill:'both'})
  flight.onfinish=flight.oncancel=cleanup
 })()
 </script>
