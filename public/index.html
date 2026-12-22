@@ -28,8 +28,32 @@
 <link rel="stylesheet" href="about.css"><script defer src="about.js"></script><link rel="stylesheet" href="flow.css"><script defer src="data.js"></script><script defer src="flow.js"></script><link rel="stylesheet" href="contact.css"><script defer src="contact.js"></script><link rel="stylesheet" href="responsive.css"><link rel="stylesheet" href="journey.css"><script defer src="journey.js"></script><link rel="stylesheet" href="achievements.css"><script defer src="achievements.js"></script><style>
 #g-intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;pointer-events:none;--size:min(48vw,32vh,320px)}
 #g-intro>*{position:absolute}
-#g-intro .g-night{inset:0;background:radial-gradient(ellipse 24% 2% at 50% 71%,#ff002840,transparent),radial-gradient(ellipse 52% 40%,#280209,#060407);animation:g-out 3000ms both}
-#g-intro .g-night:after{content:"";position:absolute;top:69%;height:15%;width:100%;background:repeating-linear-gradient(#0005 0 1px,transparent 1px 4px),radial-gradient(ellipse 18% 50% at 50% 20%,#ff043ba6,transparent);mask-image:radial-gradient(ellipse at top,black,transparent 70%)}
+#g-intro .g-night{inset:0;overflow:hidden;background:radial-gradient(ellipse at center,#230209,transparent 65%),#050305;animation:g-out 3000ms both}
+#g-intro .g-light{
+ position:absolute;left:50%;top:50%;width:calc(var(--size)*3.2);height:calc(var(--size)*1.95);
+ translate:-50% -50%;background:radial-gradient(ellipse 43% 42%,#ff224358,#e6002866 38%,transparent);
+ animation:g-bloom 3000ms both
+}
+#g-intro .g-light:before{
+ content:"";position:absolute;inset:0;
+ background:conic-gradient(at 50% 70%,transparent 12deg,#fa002678 21deg,transparent 27deg,#f031 32deg,#ff143ec9 42deg,transparent 46deg,#ff093a99 52deg,transparent 62deg,#ef002852 69deg,transparent 83deg 277deg,#f034 291deg,transparent 300deg,#ff0038c9 310deg,transparent 316deg,#ff002788 322deg,transparent 332deg,#e7002455 340deg,transparent 350deg);
+ mask-image:radial-gradient(ellipse 48% 62% at 50% 57%,transparent 19%,black 38%,transparent 87%);
+ filter:blur(5px)
+}
+#g-intro .g-light:after{
+ content:"";position:absolute;left:50%;top:50%;width:2px;height:2px;border-radius:50%;
+ box-shadow:-29vmin 6vmin #f04,25vmin -9vmin #ff6149,-18vmin -16vmin #ffa590,21vmin 9vmin #f02,-33vmin -4vmin #f034,32vmin -19vmin #f037,-23vmin 11vmin #ff335a88,17vmin -18vmin #f04,36vmin 1vmin #f03,-9vmin -22vmin #f03,-25vmin -8vmin #ff9c81,28vmin 5vmin #ff6484;
+ animation:g-embers 3000ms both
+}
+#g-intro .g-night:after{
+ content:"";position:absolute;left:50%;top:calc(50% + var(--size)*.44);translate:-50% 0;
+ width:calc(var(--size)*2.6);height:calc(var(--size)*.65);
+ background:repeating-linear-gradient(#09010399 0 1px,transparent 1px 3px,#0005 4px,transparent 7px),radial-gradient(ellipse 19% 6% at 50% 8%,#ffc7c9,#ff083b 32%,transparent),linear-gradient(110deg,transparent 41%,#ff002a88 48%,transparent 49%),linear-gradient(-110deg,transparent 41%,#ff002a88 48%,transparent 49%),radial-gradient(ellipse 50% 65% at 50% 11%,#f034,transparent);
+ mask-image:linear-gradient(transparent,#000 8%,transparent 96%);animation:g-pool 3000ms both
+}
+@keyframes g-bloom{0%,10%,94%,100%{opacity:0;transform:scale(.65)}38%{opacity:.44}60%,72%{opacity:1;transform:scale(1)}}
+@keyframes g-embers{0%,25%,88%,100%{opacity:0}55%,70%{opacity:.9}to{transform:translateY(-5vmin) scale(1.15)}}
+@keyframes g-pool{0%,95%,100%{opacity:0}20%{opacity:.3}60%,72%{opacity:1}}
 #g-intro .g-flare{width:76%;height:2px;background:linear-gradient(90deg,transparent,#fb002b 47%,white, #fb002b 53%,transparent);animation:g-flash 873ms both}
 #g-intro .g-flare:after{content:"";display:block;margin:-3px auto;width:8px;height:8px;border-radius:50%;background:white;box-shadow:0 0 8px 4px #ff1237,0 0 32px 10px #f03}
 #g-intro svg{width:var(--size);height:auto;overflow:visible;stroke:none;stroke-width:0;filter:drop-shadow(0 0 12px #ff002a70)}
@@ -58,7 +82,7 @@ body:has(>#g-intro) .brand svg{visibility:hidden}
 </div></header>
 <template id="intro-template">
 <div id="g-intro" aria-hidden="true">
- <div class="g-night"></div>
+ <div class="g-night"><div class="g-light"></div></div>
  <div class="g-flare"></div>
  <svg viewBox="0 0 52 42" fill="none">
   <defs>
