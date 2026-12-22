@@ -95,3 +95,90 @@ dialog.caseStudy .story,dialog#skillInfo article{min-height:0;overflow:auto;over
 #copyMail{align-items:center;justify-content:center}
 @media(max-width:380px){.source label{grid-template-columns:4.1em 1fr}}
 .dispatch{max-width:72%;line-height:1.45}.terminal button:disabled{opacity:.7;cursor:wait}@media(max-width:900px){.dispatch{max-width:calc(100% - 115px)}}
+
+/* Shared rhythm and lighting across the seven portfolio scenes. */
+:root{
+ --scene-grid:clamp(32px,2.9vw,50px);
+ --scene-title:clamp(36px,4vw,72px);
+ --scene-accent:#ff3655;
+ --scene-width:min(88%,1650px);
+}
+.hero:before,.cosmos,.deckSky,body #journey:before,body #achievements:before,#contact:before{
+ background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);
+ background-size:var(--scene-grid) var(--scene-grid);
+ mask-image:linear-gradient(transparent,#000 18%,#000a 65%,transparent);
+}
+#about{background-size:var(--scene-grid) var(--scene-grid),var(--scene-grid) var(--scene-grid),auto,auto,auto}
+body #journey,body #achievements{
+ background:radial-gradient(ellipse at 80% 38%,#42081580,transparent 49%),radial-gradient(ellipse at 28% 68%,#31071185,transparent 44%),#080709;
+}
+#contact{background:radial-gradient(ellipse at 92% 34%,#62081a,transparent 34%),radial-gradient(ellipse at 53% 73%,#360710,transparent 49%),#080709}
+.bio h2,.galTop h2,#deckTitle,body #journeyTitle,body #achievementsTitle{
+ font-size:var(--scene-title);line-height:1.09;letter-spacing:-.05em;white-space:normal;text-wrap:balance;
+}
+:is(.bio,.galTop,.deckHead,#journey,#achievements,.connect) h2 span{color:var(--scene-accent);background:none}
+.bio p:not(.tag){line-height:1.65;max-width:60ch}
+.hero main p{line-height:1.55;max-width:38ch}
+.hero .intro,.bio .intro,#journey .intro,.connect .intro{color:#ff5871;letter-spacing:.18em}
+#stack .plate{box-shadow:inset 0 1px #ffb8c536,0 12px 28px #0005,0 0 2cqw #ff002624}
+.face:after{box-shadow:inset 0 1px #ffeded70,inset 0 -12px 24px #38000c66,inset 0 0 1px #fff9}
+.slide.center{box-shadow:0 0 2px 1px #fff,0 0 8px 3px #ff0026be,0 12px 32px #7b00194d}
+#skills .keyboard:after{background:radial-gradient(ellipse,#f0002940,transparent 68%)}
+#journey .journey-detail,.hb-cover,.terminal{box-shadow:inset 0 1px #ffffff12,0 16px 35px #0007,0 0 24px #be002618}
+#achievements .hb-cover{box-shadow:inset 0 1px #ffffff14,0 8px #080708,0 18px 32px #0009}
+.finder,#achievements .hb-find input{border:1px solid #ffffff52;background:#100e11;border-radius:12px}
+.finder:focus-within,#achievements .hb-find input:focus-visible,.source :is(input,textarea):focus{
+ border-color:#ff5570;outline:2px solid #ff557045;outline-offset:2px
+}
+dialog:is(#skillInfo,[aria-labelledby=profile]){border:1px solid #803040;border-radius:18px;background:#110e12;box-shadow:0 24px 64px #0009}
+#skillInfo article p,dialog[aria-labelledby=profile] p{color:#ddd8de;line-height:1.6}
+@media(min-width:901px) and (min-aspect-ratio:9/10){
+ .hero main.wrap,.aboutgrid.wrap,.deckHead,.galTop,#journey .journey-wrap,.workspace{width:var(--scene-width);max-width:1650px}
+ .galTop,.deckHead{margin-inline:auto}
+ .galTop .finder,#achievements .hb-find input{height:clamp(46px,3.3vw,58px);font-size:clamp(16px,1.14vw,20px)}
+ .deckHead small,#journey .journey-head small{font:700 clamp(12px,1vw,17px) monospace;letter-spacing:.09em;color:#d8d3d8}
+ #contact .mailRoute a{font-size:clamp(14px,1.24vw,23px)}
+}
+@media(max-width:900px),(max-aspect-ratio:9/10){
+ :root{--scene-title:clamp(30px,8.65vw,48px)}
+ .galTop,.deckHead,#journey .journey-wrap,#achievements .hb,.workspace{width:90%;max-width:600px}
+ #about .bio{padding:20px 0 42px}
+ #about .bio h3{font-size:clamp(23px,6.4vw,34px);line-height:1.2}
+ .bio .tag{font-size:clamp(16px,4.3vw,20px)}
+ .bio p:not(.tag){font-size:16px;letter-spacing:-.01em}
+ #projects,#skills,body #journey,body #achievements,#contact{padding-top:calc(var(--head) + 26px)}
+ #projects,#skills,body #journey,body #achievements{padding-bottom:48px}
+ #skills .deckStage{width:90%}
+ .deckHead small{font-size:12px;letter-spacing:.06em;color:#d8d3d8}
+ .finder,#achievements .hb-find input{height:48px;font-size:16px}
+ #journey .journey-head{gap:12px}
+ #journey .journey-head p{line-height:1.45}
+ #journey .journey-panels :is(p,li){font-size:15px;line-height:1.6}
+ #achievements .hb-tabs button{min-height:48px}
+ .source :is(input,textarea){font-size:16px;min-width:0}
+ .mailRoute a{min-width:0;overflow-wrap:anywhere}
+ #copyMail{min-width:44px;min-height:44px}
+ .step,.hb-controls button{min-width:44px;min-height:44px}
+ #skillInfo article button{min-height:52px}
+}
+@media(max-width:380px){
+ .actions .btn{font-size:12px;padding-inline:.3em}
+ .bio .tools div{font-size:12px}
+ .deckStage .keyboard{padding-inline:8px}
+ .deckStage .keyGroup{gap:4px}
+ .deckStage .cap strong{font-size:10px;overflow-wrap:anywhere}
+ #achievements .hb-tabs button{padding-inline:2px;font-size:11px}
+ .mailRoute a{font-size:13px}
+}
+/* Give the sprite a definite width even where native button alignment centers children. */
+#journey .journey-stage{align-items:stretch}
+#journey .journey-platform{width:98%;flex-shrink:0}
+#journey .journey-object{width:90%;align-self:center;flex-shrink:0}
+@media(max-width:1000px){
+ #journey .journey-label{white-space:normal;overflow-wrap:anywhere;line-height:1.18}
+ #journey .journey-label b{margin-right:.15em}
+}
+@media(max-width:360px){
+ #journey .journey-label b{display:block;margin:0 0 2px}
+ #journey .journey-label{padding-inline:0;left:1%;right:1%}
+}
