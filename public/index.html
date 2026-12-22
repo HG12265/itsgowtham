@@ -37,15 +37,16 @@
 }
 @keyframes g-pool{0%,92%,100%{opacity:0}30%{opacity:.25}60%,72%{opacity:.8}}
 /* The flare starts behind the completed metal face, before the flight. */
-#g-intro .g-flare{width:84%;height:2px;background:linear-gradient(90deg,transparent,#ed0029 44%,#ffafba,#ed0029 56%,transparent);animation:g-flash 800ms 1740ms both}
-#g-intro .g-flare:after{content:"";display:block;margin:-2px auto;width:6px;height:6px;border-radius:50%;background:white;box-shadow:0 0 6px 2px #ff1237,0 0 21px 5px #f03}
+#g-intro .g-spark{width:min(96vw,calc(var(--size)*3.1));aspect-ratio:8/3;background:url(spark.webp) 0 0/400% 600%;mix-blend-mode:screen;animation:ember-x 133.333ms steps(4) 1740ms 6,ember-y 800ms steps(6) 1740ms,ember-fade 800ms 1740ms both}
+@keyframes ember-x{to{background-position-x:133.333333%}}
+@keyframes ember-y{to{background-position-y:120%}}
+@keyframes ember-fade{0%,100%{opacity:0}8%,80%{opacity:1}}
 #g-intro svg{width:var(--size);height:auto;overflow:visible;stroke:none;stroke-width:0;filter:drop-shadow(0 0 7px #ff002a52)}
 #g-intro .g-line{filter:drop-shadow(0 0 .55px red) drop-shadow(0 0 .3px #ff0033);animation:g-trace 1091ms 245ms linear both}
 #g-intro .g-tip{filter:drop-shadow(0 0 .8px white) drop-shadow(0 0 1px red);animation:g-trace 1091ms 245ms linear both,g-spark 1091ms 245ms both}
 @keyframes g-spark{0%,100%{opacity:0}10%,90%{opacity:1}}
 #g-intro .g-metal{animation:g-fill 409ms 1214ms both}
 #g-intro .g-shine{filter:blur(.65px);animation:g-glint 500ms 1240ms both}
-@keyframes g-flash{from{opacity:0;transform:scaleX(.06)}32%,55%{opacity:1;transform:scaleX(1)}to{opacity:0;transform:scaleX(1.1)}}
 @keyframes g-trace{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @keyframes g-fill{from{opacity:0}to{opacity:1}}
 @keyframes g-glint{from{transform:translateX(-32px);opacity:0}50%{opacity:.58}to{transform:translateX(60px);opacity:0}}
@@ -66,7 +67,7 @@ body:has(>#g-intro) .brand svg{visibility:hidden}
 <template id="intro-template">
 <div id="g-intro" aria-hidden="true">
  <div class="g-night"></div>
- <div class="g-flare"></div>
+ <div class="g-spark"></div>
  <svg viewBox="0 0 52 42" fill="none">
   <defs>
    <linearGradient id="g-ruby" x2=".37" y2="1">
